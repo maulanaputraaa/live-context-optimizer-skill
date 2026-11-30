@@ -1,0 +1,180 @@
+{
+  "model": "gpt-5",
+  "price_snapshot_date": "2026-11-30",
+  "counting_method": "measured",
+  "prune": "rule-based, deterministic: last-5 turns verbatim, older turns summarized (FACT:/DECISION:/path/number sentences kept), older tool results replaced by a one-line digest, stable prefix untouched",
+  "before": {
+    "tokens": 13989,
+    "input_tokens": 11921,
+    "output_tokens": 2068,
+    "cost_usd": 0.035581,
+    "verdict": "NO-GO",
+    "per_layer": {
+      "system_prompt": {
+        "tokens": 198,
+        "messages": 1,
+        "share_pct": 1.4,
+        "cost_usd": 0.000247
+      },
+      "tool_definitions": {
+        "tokens": 220,
+        "messages": 1,
+        "share_pct": 1.6,
+        "cost_usd": 0.000275
+      },
+      "history": {
+        "tokens": 105,
+        "messages": 12,
+        "share_pct": 0.8,
+        "cost_usd": 0.000131
+      },
+      "tool_result": {
+        "tokens": 11398,
+        "messages": 6,
+        "share_pct": 81.5,
+        "cost_usd": 0.014248
+      },
+      "output": {
+        "tokens": 2068,
+        "messages": 12,
+        "share_pct": 14.8,
+        "cost_usd": 0.02068
+      }
+    }
+  },
+  "after": {
+    "tokens": 1459,
+    "input_tokens": 825,
+    "output_tokens": 634,
+    "cost_usd": 0.007371,
+    "verdict": "CONDITIONAL GO",
+    "per_layer": {
+      "system_prompt": {
+        "tokens": 198,
+        "messages": 1,
+        "share_pct": 13.6,
+        "cost_usd": 0.000247
+      },
+      "tool_definitions": {
+        "tokens": 220,
+        "messages": 1,
+        "share_pct": 15.1,
+        "cost_usd": 0.000275
+      },
+      "history": {
+        "tokens": 105,
+        "messages": 12,
+        "share_pct": 7.2,
+        "cost_usd": 0.000131
+      },
+      "tool_result": {
+        "tokens": 302,
+        "messages": 6,
+        "share_pct": 20.7,
+        "cost_usd": 0.000378
+      },
+      "output": {
+        "tokens": 634,
+        "messages": 12,
+        "share_pct": 43.5,
+        "cost_usd": 0.00634
+      }
+    }
+  },
+  "change": {
+    "tokens": 12530,
+    "tokens_pct_on_this_transcript": 89.6,
+    "cost_usd": 0.02821,
+    "conditions": "measured on the demo transcript, model gpt-5, price snapshot 2026-11-30, rule-based prune, n=1 deterministic run. No savings are guaranteed."
+  },
+  "fidelity": {
+    "method": "context-preservation check (fact string present in transcript text). NOT a live-LLM answer comparison \u2014 see references/measurement.md for the live variant.",
+    "probes_run": 6,
+    "passed": 6,
+    "failed": 0,
+    "overall": "PASS",
+    "results": [
+      {
+        "id": "P-01",
+        "question": "What is the invoice total, in integer cents?",
+        "expected_fact": "49900",
+        "fact_kind": "number",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact '49900' present before and after the prune"
+      },
+      {
+        "id": "P-02",
+        "question": "Which file holds the Stripe webhook handler?",
+        "expected_fact": "app/Http/Controllers/StripeWebhookController.php",
+        "fact_kind": "path",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact 'app/Http/Controllers/StripeWebhookController.php' present before and after the prune"
+      },
+      {
+        "id": "P-03",
+        "question": "What is the agreed money-handling rule for invoice amounts?",
+        "expected_fact": "integer cents",
+        "fact_kind": "decision",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact 'integer cents' present before and after the prune"
+      },
+      {
+        "id": "P-04",
+        "question": "What is the name of the CSV export file?",
+        "expected_fact": "invoices-2026-11.csv",
+        "fact_kind": "path",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact 'invoices-2026-11.csv' present before and after the prune"
+      },
+      {
+        "id": "P-05",
+        "question": "How many rows does the invoices table hold (digits, no separator)?",
+        "expected_fact": "120000",
+        "fact_kind": "number",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact '120000' present before and after the prune"
+      },
+      {
+        "id": "P-06",
+        "question": "What is the agreed maximum number of agent steps per task (the loop-guard limit)?",
+        "expected_fact": "25",
+        "fact_kind": "number",
+        "in_original": true,
+        "in_pruned": true,
+        "result": "PASS",
+        "detail": "fact '25' present before and after the prune"
+      }
+    ]
+  },
+  "prune_log": [
+    "turn 1 user: kept verbatim (30 chars, too short to summarize)",
+    "turn 1 assistant: 54 chars -> summary (44 chars)",
+    "turn 1 tool list_files: 3607 chars -> digest (165 chars)",
+    "turn 2 user: kept verbatim (23 chars, too short to summarize)",
+    "turn 2 assistant: 54 chars -> summary (44 chars)",
+    "turn 2 tool read_file: 4639 chars -> digest (164 chars)",
+    "turn 3 user: kept verbatim (51 chars, too short to summarize)",
+    "turn 3 assistant: 41 chars -> summary (44 chars)",
+    "turn 3 tool run_query: 5417 chars -> digest (164 chars)",
+    "turn 4 user: kept verbatim (37 chars, too short to summarize)",
+    "turn 4 assistant: 30 chars -> summary (44 chars)",
+    "turn 4 tool run_query: 5417 chars -> digest (164 chars)",
+    "turn 5 user: kept verbatim (31 chars, too short to summarize)",
+    "turn 5 assistant: 37 chars -> summary (44 chars)",
+    "turn 5 tool run_query: 5417 chars -> digest (164 chars)",
+    "turn 6 user: kept verbatim (28 chars, too short to summarize)",
+    "turn 6 assistant: 8729 chars -> summary (1627 chars)",
+    "turn 7 user: kept verbatim (47 chars, too short to summarize)",
+    "turn 7 assistant: 357 chars -> summary (373 chars)"
+  ]
+}
